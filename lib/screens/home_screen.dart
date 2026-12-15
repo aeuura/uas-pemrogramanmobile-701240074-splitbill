@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../widgets/summary_card.dart';
+import 'package:provider/provider.dart';
+import '../providers/bill_provider.dart';
+import 'create_bill_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -65,7 +68,10 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 16),
               FilledButton.icon(
                 style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: _navy),
-                onPressed: () {},
+                onPressed: () {
+  context.read<BillProvider>().reset();
+  Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateBillScreen()));
+},
                 icon: const Icon(Icons.add),
                 label: const Text('Buat Tagihan'),
               ),

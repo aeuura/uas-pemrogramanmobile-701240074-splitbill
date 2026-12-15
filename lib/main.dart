@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/bill_provider.dart';
 import 'screens/main_screen.dart';
 
 void main() {
-  runApp(const SplitBillApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => BillProvider(),
+      child: const SplitBillApp(),
+    ),
+  );
 }
 
 class SplitBillApp extends StatelessWidget {
