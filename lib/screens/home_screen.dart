@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
-import '../widgets/summary_card.dart';
 import 'package:provider/provider.dart';
 import '../providers/bill_provider.dart';
+import '../utils/currency.dart';
+import '../utils/date_format.dart';
+import '../widgets/state_view.dart';
+import '../widgets/summary_card.dart';
+import 'bill_detail_screen.dart';
 import 'create_bill_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -12,6 +16,16 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<BillProvider>();
+    final bills = provider.bills;
+
+    // Anggota dihitung berdasarkan nama yang berbeda
+    final memberCount = bills
+        .expand((b) => b.members.map((m) => m.name.trim().toLowerCase()))
+        .toSet()
+        .length;
+    final recent = bills.take(3).toList();
+
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -43,15 +57,24 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 8),
         const Text('Yuk, kelola dan bagi tagihanmu bersama teman.', style: TextStyle(color: Colors.grey)),
         const SizedBox(height: 24),
-        // Angka masih contoh, nanti diambil dari database
-        const Row(
+        Row(
           children: [
             Expanded(
-              child: SummaryCard(icon: Icons.receipt, color: _primary, value: '12', label: 'Total Tagihan'),
+              child: SummaryCard(
+                icon: Icons.receipt,
+                color: _primary,
+                value: '${bills.length}',
+                label: 'Total Tagihan',
+              ),
             ),
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
             Expanded(
-              child: SummaryCard(icon: Icons.people_outline, color: Colors.teal, value: '28', label: 'Total Anggota'),
+              child: SummaryCard(
+                icon: Icons.people_outline,
+                color: Colors.teal,
+                value: '$memberCount',
+                label: 'Total Anggota',
+              ),
             ),
           ],
         ),
@@ -69,9 +92,9 @@ class HomeScreen extends StatelessWidget {
               FilledButton.icon(
                 style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: _navy),
                 onPressed: () {
-  context.read<BillProvider>().reset();
-  Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateBillScreen()));
-},
+                  context.read<BillProvider>().reset();
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateBillScreen()));
+                },
                 icon: const Icon(Icons.add),
                 label: const Text('Buat Tagihan'),
               ),
@@ -81,16 +104,24 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 28),
         const Text('Aktivitas Terbaru', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 12),
-        const Card(
-          color: Colors.white,
-          elevation: 0,
-          child: ListTile(
-            leading: Icon(Icons.receipt_long, color: _primary),
-            title: Text('Makan Bareng'),
-            subtitle: Text('12 Desember 2026'),
-            trailing: Text('Rp110.000', style: TextStyle(fontWeight: FontWeight.bold)),
-          ),
-        ),
+        if (recent.isEmpty)
+          const StateView.empty(message: 'Belum ada aktivitas.\nBuat tagihan pertamamu!')
+        else
+          for (final bill in recent)
+            Card(
+              color: Colors.white,
+              elevation: 0,
+              child: ListTile(
+                leading: const Icon(Icons.receipt_long, color: _primary),
+                title: Text(bill.title),
+                subtitle: Text(tanggal(bill.date)),
+                trailing: Text(rupiah(bill.total), style: const TextStyle(fontWeight: FontWeight.bold)),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => BillDetailScreen(billId: bill.id)),
+                ),
+              ),
+            ),
       ],
     );
   }

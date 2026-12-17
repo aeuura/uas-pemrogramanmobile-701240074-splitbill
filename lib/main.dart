@@ -6,7 +6,7 @@ import 'screens/main_screen.dart';
 void main() {
   runApp(
     ChangeNotifierProvider(
-      create: (_) => BillProvider(),
+      create: (_) => BillProvider()..loadBills(),
       child: const SplitBillApp(),
     ),
   );
