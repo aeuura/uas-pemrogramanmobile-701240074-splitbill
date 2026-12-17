@@ -96,7 +96,7 @@ class _CreateBillScreenState extends State<CreateBillScreen> {
         : (members.isEmpty ? null : members.first.id);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Buat Tagihan')),
+      appBar: AppBar(title: Text(bill.isEditing ? 'Ubah Tagihan' : 'Buat Tagihan')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
