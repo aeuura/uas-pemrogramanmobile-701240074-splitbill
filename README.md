@@ -1,17 +1,40 @@
-# splitbill
+# SplitBill
 
-A new Flutter project.
+Aplikasi mobile Flutter untuk membagi tagihan bersama teman. Setiap orang
+mencatat pesanannya, lalu pajak dan charge opsional langsung dibagi sehingga
+tidak perlu menghitung ulang.
 
-## Getting Started
+## Masalah yang diselesaikan
+Saat makan bersama, menghitung bagian tiap orang beserta pajak dan biaya
+layanan sering membingungkan dan memakan waktu. SplitBill menghitungnya otomatis.
 
-This project is a starting point for a Flutter application.
+## Identitas
+- Nama: Aura Mughniyyah Syanti
+- NIM: 701240074
+- Kelas: SI 5C
+- Mata kuliah: Pemrograman Mobile
 
-A few resources to get you started if this is your first Flutter project:
+## Fitur
+- Buat tagihan: nama tagihan, anggota, dan pesanan tiap orang
+- Pajak (persen) dan charge (persen atau nominal) yang bisa diaktifkan opsional
+- Hasil pembagian per orang yang sudah termasuk pajak dan charge
+- Simpan, ubah, dan hapus tagihan (dengan dialog konfirmasi)
+- Tandai lunas, tagihan lunas masuk ke Riwayat
+- Pencarian tagihan
+- Data tersimpan permanen dengan SQLite
+- Penanganan keadaan memuat, kosong, dan galat
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Teknologi
+- Flutter 3.47.9, Dart 3.13.7, Material 3
+- provider (state management)
+- sqflite dan path (penyimpanan SQLite)
+- flutter_launcher_icons (ikon aplikasi)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Cara menjalankan
+1. Pasang Flutter, lalu `git clone` repositori ini
+2. `flutter pub get`
+3. Sambungkan HP Android atau emulator (SQLite tidak jalan di Chrome)
+4. `flutter run`
+
+## Catatan pemakaian AI
+Sebagian kode dibantu AI (Claude). Bagian yang dibantu dijelaskan di laporan.
