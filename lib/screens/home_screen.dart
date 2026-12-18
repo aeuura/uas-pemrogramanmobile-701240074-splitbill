@@ -11,8 +11,10 @@ import 'create_bill_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  static const _primary = Color(0xFF4F46E5);
-  static const _navy = Color(0xFF172554);
+  static const _bg = Color(0xFFFFF7ED);
+  static const _text = Color(0xFF3B2A20);
+  static const _muted = Color(0xFF7A5B49);
+  static const _accent = Color(0xFFC2410C);
 
   @override
   Widget build(BuildContext context) {
@@ -26,103 +28,132 @@ class HomeScreen extends StatelessWidget {
         .length;
     final recent = bills.take(3).toList();
 
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: _primary,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(Icons.receipt_long, color: Colors.white),
-            ),
-            const SizedBox(width: 10),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('SplitBill', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-                  Text('Bagi tagihan jadi lebih mudah', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                ],
-              ),
-            ),
-            const Icon(Icons.notifications_none),
-          ],
-        ),
-        const SizedBox(height: 28),
-        const Text('Halo, Selamat Datang! 👋', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        const Text('Yuk, kelola dan bagi tagihanmu bersama teman.', style: TextStyle(color: Colors.grey)),
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            Expanded(
-              child: SummaryCard(
-                icon: Icons.receipt,
-                color: _primary,
-                value: '${bills.length}',
-                label: 'Total Tagihan',
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: SummaryCard(
-                icon: Icons.people_outline,
-                color: Colors.teal,
-                value: '$memberCount',
-                label: 'Total Anggota',
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(color: _navy, borderRadius: BorderRadius.circular(18)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return ColoredBox(
+      color: _bg,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+        children: [
+          Row(
             children: [
-              const Text('Punya tagihan bersama?', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              const Text('Catat pesanan dan hitung pembayaran setiap orang dengan mudah.', style: TextStyle(color: Colors.white70, fontSize: 12)),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: _navy),
-                onPressed: () {
-                  context.read<BillProvider>().reset();
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const CreateBillScreen()));
-                },
-                icon: const Icon(Icons.add),
-                label: const Text('Buat Tagihan'),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: _accent,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(Icons.receipt_long, color: Colors.white),
+              ),
+              const SizedBox(width: 10),
+              const Text(
+                'SplitBill',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: _text),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 28),
-        const Text('Aktivitas Terbaru', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 12),
-        if (recent.isEmpty)
-          const StateView.empty(message: 'Belum ada aktivitas.\nBuat tagihan pertamamu!')
-        else
-          for (final bill in recent)
-            Card(
-              color: Colors.white,
-              elevation: 0,
-              child: ListTile(
-                leading: const Icon(Icons.receipt_long, color: _primary),
-                title: Text(bill.title),
-                subtitle: Text(tanggal(bill.date)),
-                trailing: Text(rupiah(bill.total), style: const TextStyle(fontWeight: FontWeight.bold)),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => BillDetailScreen(billId: bill.id)),
+          const SizedBox(height: 18),
+          const Text(
+            'Halo, Kak! Siap patungan?',
+            style: TextStyle(fontSize: 30, height: 1.15, fontWeight: FontWeight.w800, color: _text),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Catat pesanan, hitung otomatis, semua kebagian adil.',
+            style: TextStyle(fontSize: 15, height: 1.4, color: _muted),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(
+                child: SummaryCard(
+                  value: '${bills.length}',
+                  label: 'Tagihan sudah dibuat',
+                  background: const Color(0xFFFDE68A),
+                  labelColor: const Color(0xFF5B4210),
                 ),
               ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: SummaryCard(
+                  value: '$memberCount',
+                  label: 'Teman yang ikut',
+                  background: const Color(0xFFFFD9C2),
+                  labelColor: const Color(0xFF7C2D12),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              color: _accent,
+              borderRadius: BorderRadius.circular(26),
             ),
-      ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Ada traktiran bareng?',
+                  style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Masukkan nama teman dan pesanannya, sisanya kami yang hitung.',
+                  style: TextStyle(color: Colors.white, fontSize: 14, height: 1.4),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: const Color(0xFF7C2D12),
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 22),
+                  ),
+                  onPressed: () {
+                    context.read<BillProvider>().reset();
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const CreateBillScreen()),
+                    );
+                  },
+                  child: const Text('Mulai patungan', style: TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          const Text(
+            'Patungan terakhir',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: _text),
+          ),
+          const SizedBox(height: 10),
+          if (recent.isEmpty)
+            const StateView.empty(message: 'Belum ada patungan.\nYuk, mulai yang pertama!')
+          else
+            for (final bill in recent)
+              Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  title: Text(bill.title, style: const TextStyle(fontWeight: FontWeight.w700, color: _text)),
+                  subtitle: Text(tanggal(bill.date), style: const TextStyle(fontSize: 12, color: _muted)),
+                  trailing: Text(
+                    rupiah(bill.total),
+                    style: const TextStyle(fontWeight: FontWeight.w800, color: _text),
+                  ),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => BillDetailScreen(billId: bill.id)),
+                  ),
+                ),
+              ),
+        ],
+      ),
     );
   }
 }

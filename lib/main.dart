@@ -22,8 +22,8 @@ class SplitBillApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4F46E5)),
-        scaffoldBackgroundColor: const Color(0xFFF8F9FB),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFC2410C)),
+        scaffoldBackgroundColor: const Color(0xFFFFF7ED),
       ),
       home: const MainScreen(),
     );
