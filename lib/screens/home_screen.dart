@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/bill_provider.dart';
+import '../providers/profile_provider.dart';
 import '../utils/currency.dart';
 import '../utils/date_format.dart';
 import '../widgets/state_view.dart';
@@ -20,6 +21,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<BillProvider>();
     final bills = provider.bills;
+    final name = context.watch<ProfileProvider>().name;
 
     // Anggota dihitung berdasarkan nama yang berbeda
     final memberCount = bills
@@ -52,9 +54,9 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          const Text(
-            'Halo, Kak! Siap patungan?',
-            style: TextStyle(fontSize: 30, height: 1.15, fontWeight: FontWeight.w800, color: _text),
+          Text(
+            name.isEmpty ? 'Halo, Kak! Siap patungan?' : 'Halo, $name! Siap patungan?',
+            style: const TextStyle(fontSize: 30, height: 1.15, fontWeight: FontWeight.w800, color: _text),
           ),
           const SizedBox(height: 8),
           const Text(

@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/bill_provider.dart';
+import 'providers/profile_provider.dart';
 import 'screens/main_screen.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => BillProvider()..loadBills(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => BillProvider()..loadBills()),
+        ChangeNotifierProvider(create: (_) => ProfileProvider()..load()),
+      ],
       child: const SplitBillApp(),
     ),
   );

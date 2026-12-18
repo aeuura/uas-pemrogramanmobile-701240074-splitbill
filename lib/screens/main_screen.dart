@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'bills_screen.dart';
 import 'history_screen.dart';
 import 'home_screen.dart';
+import 'profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -13,12 +14,11 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _index = 0;
 
-  // Halaman Profil masih sementara
   final List<Widget> _pages = const [
     HomeScreen(),
     BillsScreen(),
     HistoryScreen(),
-    Center(child: Text('Profil')),
+    ProfileScreen(),
   ];
 
   @override
