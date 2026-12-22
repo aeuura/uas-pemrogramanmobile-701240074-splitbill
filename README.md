@@ -50,7 +50,7 @@ layanan sering membingungkan dan memakan waktu. SplitBill menghitungnya otomatis
 
 ## Unduhan dan video
 - APK: - APK: [Unduh SplitBill v1.0.0](https://github.com/aeuura/uas-pemrogramanmobile-701240074-splitbill/releases/tag/v1.0.0) 
-- Video penjelasan: menyusul
+- Video penjelasan: (https://youtu.be/cAGEriBxD-U?is=G9IDQpqXvre_T5JM)
 
 ## Catatan pemakaian AI
 Sebagian kode dibantu AI (Claude). Bagian yang dibantu dijelaskan di laporan.
